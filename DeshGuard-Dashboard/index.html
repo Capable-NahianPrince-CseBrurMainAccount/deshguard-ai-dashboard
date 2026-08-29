@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeshGuard AI - Enterprise GIS & Admin Command Center</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col overflow-hidden">
+
+    <!-- Top Command Header -->
+    <header class="h-20 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between px-6 z-10 glass-panel">
+        <div class="flex items-center gap-3.5">
+            <div class="bg-gradient-to-tr from-emerald-500 to-indigo-600 text-white p-2.5 rounded-2xl font-black text-xl tracking-wider shadow-lg shadow-emerald-500/20">DG</div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-xl font-black tracking-tight text-white">DeshGuard AI Core</h1>
+                    <span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-mono flex items-center gap-1 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        ADMIN DECISION SYSTEM
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400 font-medium">GIS Defect Detection & Municipal Contractor Auditing</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Navigation Tabs -->
+            <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
+                <button onclick="switchTab('gis')" id="tab-gis" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition">GIS Radar Map</button>
+                <button onclick="switchTab('admin')" id="tab-admin" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Admin Control Panel</button>
+            </div>
+
+            <button onclick="fetchGISData()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-indigo-500/20 active:scale-95">
+                <span>Sync Satellite GIS</span>
+            </button>
+
+            <div class="h-8 w-[1px] bg-slate-800 hidden sm:block"></div>
+
+            <div class="text-xs text-right hidden lg:block">
+                <p class="font-black text-slate-200">National Innovation Fair 2026</p>
+                <p class="text-[11px] text-emerald-400 font-semibold">Department of CSE, BRUR</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- TAB 1: GIS RADAR WORKSPACE -->
+    <div id="gis-workspace" class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Sidebar -->
+        <div class="w-full lg:w-[450px] bg-slate-900/95 border-r border-slate-800 p-4 flex flex-col gap-4 overflow-y-auto custom-scrollbar">
+            
+            <!-- SECTION 1: AI METRICS -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[11px] font-black tracking-wider uppercase text-indigo-400 font-mono">
+                        SECTION 1: QUALITY & AUTHENTICITY METRICS
+                    </h2>
+                    <span class="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded font-mono font-bold">REALTIME</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <p class="text-[9px] text-slate-400 font-semibold">Total Scans</p>
+                        <p id="total-uploads" class="text-lg font-black text-slate-100 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <p class="text-[9px] text-emerald-400 font-semibold">Valid</p>
+                        <p id="valid-scans" class="text-lg font-black text-emerald-400 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <p class="text-[9px] text-amber-400 font-semibold">Blurry</p>
+                        <p id="blurry-rejected" class="text-lg font-black text-amber-400 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <p class="text-[9px] text-rose-400 font-semibold">AI Fake</p>
+                        <p id="ai-blocked" class="text-lg font-black text-rose-400 mt-0.5">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: AI PIPELINE STAGES -->
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[11px] font-black tracking-wider uppercase text-indigo-400 font-mono">
+                        SECTION 2: AI INSPECTION PIPELINE
+                    </h2>
+                    <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-mono font-bold">AUTONOMOUS</span>
+                </div>
+                <div class="space-y-1.5 text-[11px]">
+                    <div class="flex justify-between text-slate-400">
+                        <span>1. Laplacian Variance Filter</span>
+                        <span class="text-emerald-400 font-mono font-bold">OpenCV (&gt;100 Var)</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>2. Deepfake / Metadata Check</span>
+                        <span class="text-emerald-400 font-mono font-bold">EXIF Sensor Trace</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>3. Defect Classification</span>
+                        <span class="text-indigo-300 font-mono font-bold">YOLOv8 Core Model</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>4. Spatial GIS Lookup</span>
+                        <span class="text-amber-400 font-mono font-bold">Supabase PostGIS Match</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: CONTRACTOR AUDIT -->
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+                <h2 class="text-[11px] font-black tracking-wider uppercase text-indigo-400 font-mono">
+                    SECTION 3: CONTRACTOR LEGAL LEDGER
+                </h2>
+                <div class="space-y-1.5 text-[11px]">
+                    <div class="flex justify-between text-slate-400 border-b border-slate-900 pb-1">
+                        <span>Jurisdiction:</span>
+                        <span class="text-slate-200 font-bold">LGED & Rangpur City Corp</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400 border-b border-slate-900 pb-1">
+                        <span>Auto Dispatcher:</span>
+                        <span class="text-emerald-400 font-mono font-bold">SMTP Notice Active</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Evidence Encryption:</span>
+                        <span class="text-indigo-300 font-mono font-bold">GPS Coordinates Locked</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <!-- SECTION 4: LIVE INCIDENT STREAM -->
+            <div class="flex-1 flex flex-col min-h-0">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-[11px] font-black tracking-wider uppercase text-indigo-400 font-mono">
+                        SECTION 4: INCIDENT STREAM
+                    </h2>
+                    <span class="text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-mono font-bold">STREAMING</span>
+                </div>
+                <div id="report-list" class="flex-1 overflow-y-auto space-y-2.5 custom-scrollbar pr-1">
+                    <div class="p-6 text-center text-xs text-slate-500">
+                        Syncing satellite GIS feed...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Satellite Map -->
+        <div class="flex-1 relative">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: ADMIN CONTROL PANEL -->
+    <div id="admin-workspace" class="flex-1 p-6 overflow-y-auto custom-scrollbar hidden">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white">System Admin & Contractor Fine Audit Panel</h2>
+                    <p class="text-xs text-slate-400 mt-1">Manage municipal infrastructure contractors and issue legal penalty notices.</p>
+                </div>
+                <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-lg text-xs font-mono font-bold">Role: Chief Executive Engineer (LGED)</span>
+            </div>
+
+            <!-- Admin Table -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="bg-slate-950 text-slate-400 uppercase font-mono border-b border-slate-800">
+                        <tr>
+                            <th class="p-4">Incident ID</th>
+                            <th class="p-4">Defect Classification</th>
+                            <th class="p-4">Assigned Contractor</th>
+                            <th class="p-4">Severity & AI Trust</th>
+                            <th class="p-4">Fine Status</th>
+                            <th class="p-4 text-right">Legal Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-slate-800">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Dependencies -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="ai-pipeline.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
